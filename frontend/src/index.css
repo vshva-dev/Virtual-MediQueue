@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: light;
+    --color-brand-50: 240 251 250;
+    --color-brand-100: 205 243 240;
+    --color-brand-200: 155 232 226;
+    --color-brand-300: 98 214 207;
+    --color-brand-400: 52 189 182;
+    --color-brand-500: 27 163 157;
+    --color-brand-600: 21 130 126;
+    --color-brand-700: 19 104 102;
+    --color-brand-800: 18 83 82;
+    --color-brand-900: 15 69 68;
+    --color-brand-950: 6 40 39;
+    --color-ink-50: 247 247 246;
+    --color-ink-100: 230 230 227;
+    --color-ink-200: 204 205 198;
+    --color-ink-300: 168 170 161;
+    --color-ink-400: 131 134 122;
+    --color-ink-500: 103 107 96;
+    --color-ink-600: 82 86 75;
+    --color-ink-700: 67 71 62;
+    --color-ink-800: 57 59 52;
+    --color-ink-900: 44 46 41;
+    --color-ink-950: 26 28 24;
+    --color-bone: 251 249 244;
+    --color-surface: 255 255 255;
+    --color-action: 21 130 126;
+    --color-action-hover: 19 104 102;
+    --color-overlay: 26 28 24;
+    --color-inverse-text: 251 249 244;
+    --backdrop-pattern: rgba(21, 130, 126, 0.08);
+    --toast-surface: #2c2e29;
+    --toast-text: #fbf9f4;
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2343473e' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-brand-50: 24 47 43;
+    --color-brand-100: 32 62 56;
+    --color-brand-200: 51 93 82;
+    --color-brand-300: 98 214 207;
+    --color-brand-400: 114 209 197;
+    --color-brand-500: 104 199 189;
+    --color-brand-600: 101 203 189;
+    --color-brand-700: 128 217 206;
+    --color-brand-800: 165 229 220;
+    --color-brand-900: 194 238 231;
+    --color-brand-950: 226 250 245;
+    --color-ink-50: 32 39 33;
+    --color-ink-100: 48 59 52;
+    --color-ink-200: 101 118 107;
+    --color-ink-300: 115 132 120;
+    --color-ink-400: 149 164 154;
+    --color-ink-500: 174 187 177;
+    --color-ink-600: 194 205 196;
+    --color-ink-700: 211 221 213;
+    --color-ink-800: 225 232 226;
+    --color-ink-900: 241 243 235;
+    --color-ink-950: 247 248 242;
+    --color-bone: 25 28 24;
+    --color-surface: 34 38 35;
+    --color-action: 18 109 104;
+    --color-action-hover: 12 92 88;
+    --color-overlay: 14 19 16;
+    --color-inverse-text: 241 243 235;
+    --backdrop-pattern: rgba(101, 203, 189, 0.075);
+    --toast-surface: #303b34;
+    --toast-text: #f1f3eb;
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aebbb1' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+html,
+body {
+    background: rgb(var(--color-bone));
+    color: rgb(var(--color-ink-900));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    /* a faint ruled background that nods to medical paper without being noisy */
+    background-image:
+        radial-gradient(circle at 1px 1px, var(--backdrop-pattern) 1px, transparent 0);
+    background-size: 28px 28px;
+}
+
+/* Native dropdown polish */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: var(--select-chevron);
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    padding-right: 2.25rem;
+}
+
+/* Selection */
+::selection {
+    background: rgb(var(--color-brand-100));
+    color: rgb(var(--color-brand-900));
+}
+
+/* Slim scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: rgb(var(--color-ink-200));
+    border-radius: 6px;
+    border: 2px solid rgb(var(--color-bone));
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--color-ink-300));
+}
+
+/* Live ring for queue indicator */
+.live-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: rgb(var(--color-brand-500));
+}
+.live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: rgb(var(--color-brand-500) / 0.55);
+    animation: pulseRing 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+/* Reusable component classes */
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bone disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .btn-primary {
+        @apply btn bg-action text-white hover:bg-action-hover focus:ring-brand-500;
+    }
+    .btn-ghost {
+        @apply btn bg-transparent text-ink-800 hover:bg-ink-100 focus:ring-ink-300;
+    }
+    .btn-outline {
+        @apply btn border border-ink-200 bg-surface text-ink-800 hover:border-brand-500 hover:text-brand-700 focus:ring-brand-300;
+    }
+    .field-label {
+        @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-ink-500;
+    }
+    .field-input {
+        @apply block w-full rounded-xl border border-ink-200 bg-surface px-3.5 py-2.5 text-sm text-ink-900 shadow-sm transition placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20;
+    }
+    .card {
+        @apply rounded-2xl border border-ink-100 bg-surface p-6 shadow-soft;
+    }
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    }
+}
